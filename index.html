@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mérida | Plaza Grande</title>
+    <link rel="icon" href="img/arbol.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>Plaza Grande</h1>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <nav id="navMenu">
+         <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="historia.html">Historia</a></li>
+            <li class="has-submenu">
+                <a href="#">Galería <small>▾</small></a>
+                <ul class="submenu">
+                    <li><a href="galeria.html">Fotos recientes</a></li>
+                </ul>
+            </li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="ubicacion.html">Ubicación</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="slider">
+    <div class="slides" id="mainSlides">
+        <div class="slide"><img src="img/gal11.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal10.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal4.jpg" alt="Mérida"></div>
+    </div>
+</section>
+
+<h2 class="section-title">Destinos Imperdibles</h2>
+
+<section class="lugares-grid">
+    <div class="card">
+        <img src="img/gal25.jpg" alt="Montejo">
+        <div class="card-info">
+            <h3>Chichen Itza</h3>
+            <p>La Pirámide de Chichén Itzá o El Castillo es la ruina o edificio maya más asombroso dentro del Sitio Arqueológico.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/gal26.jpg" alt="Catedral">
+        <div class="card-info">
+            <h3>Palacio de Gobierno</h3>
+            <p>El Palacio de Gobierno es uno de los edificios que componen el primer cuadro del Centro Histórico de Mérida.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/gal27.jpg" alt="Culinaria">
+        <div class="card-info">
+            <h3>Palacio Municipal</h3>
+            <p>Es uno de los edificios más antiguos de Mérida y que actualmente alberga las oficinas del gobierno de la ciudad de Mérida.</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="main-content">
+        <h2>Bienvenidos</h2>
+        <p>La Plaza Grande es mucho más que el centro de la ciudad; es el lugar donde la historia, la cultura y la vida cotidiana de Yucatán se encuentran bajo la sombra de los laureles. Este espacio está dedicado a capturar la esencia de nuestra "Ciudad Blanca". Desde la majestuosidad de la Catedral hasta el descanso en las sillas confidentes, te invitamos a recorrer visualmente los rincones que hacen de este parque el alma de Mérida.</p>
+        <h2>¿Qué es la Plaza Grande?</h2>
+        <p>Es el centro fundacional de Mérida, Yucatán. Fue trazada en 1542 por Francisco de Montejo "El Mozo". Es conocida por ser un lugar de reunión, con sus famosas "sillas tú y yo" (confidentes) y sus enormes laureles que dan una sombra increíble.</p>
+        <p>Cada domingo, la Plaza Grande se llena de vida, colores y tradiciones, y nosotros estamos ahí para capturar esos instantes que nos hacen únicos. Investigamos a fondo cada rincón, cada edificio histórico y cada sonrisa para mostrarle al mundo por qué Mérida es el corazón de Yucatán.</p>
+         <h2>¿Quienes somos?</h2>
+        <p>Somos estudiantes del COBAY Plantel Santa Rosa, pertenecientes a la capacitación de TIC’S. Más que un proyecto escolar, nuestra misión es redescubrir la belleza de nuestra linda ciudad.</p>
+       <div style="display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap;">
+  <img src="img/gal12.jpg" style="width: 100%; max-width: 700px; height: auto; border-radius: 8px;">
+  <img src="img/gal28.jpg" style="width: 100%; max-width: 400px; height: auto; border-radius: 8px;">
+</div>
+    </div>
+</div>
+<footer>
+    <p>© 2026 MÉRIDA, YUCATÁN. TODOS LOS DERECHOS RESERVADOS.</p>
+    <div id="visit-counter" style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+        Has visitado esta página <span id="count" style="font-weight: bold;">0</span> veces.
+    </div>
+</footer>
+
+<script>
+const slidesContainer = document.getElementById("mainSlides");
+let slideIndex = 0;
+const totalSlidesCount = 3;
+
+function moveSlider() {
+    slideIndex = (slideIndex + 1) % totalSlidesCount;
+    slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+}
+setInterval(moveSlider, 5000);
+
+function toggleMenu() {
+    const nav = document.getElementById("navMenu");
+    nav.classList.toggle("responsive");
+}
+
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        const nav = document.getElementById("navMenu");
+        if(nav.classList.contains('responsive')) {
+            nav.classList.remove('responsive');
+        }
+    });
+});
+
+function updateVisitCounter() {
+    let visits = localStorage.getItem('visit_count_index');
+    visits = (visits === null) ? 1 : parseInt(visits) + 1;
+    localStorage.setItem('visit_count_index', visits);
+    
+    const countElement = document.getElementById('count');
+    if (countElement) {
+        countElement.innerText = visits;
+    }
+}
+
+window.onload = updateVisitCounter;
+</script>
+</body>
+</html>

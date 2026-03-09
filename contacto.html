@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mérida | Contacto</title>
+    <link rel="icon" href="img/arbol.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+
+    <style>
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px; 
+            box-sizing: border-box; 
+        }
+        .btn-submit {
+            background-color: #333;
+            color: #fff;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            text-transform: uppercase;
+        }
+        .btn-submit:hover { background-color: #555; }
+
+        @media (max-width: 768px) {
+            .sidebar { margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Contacto</h1>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <nav id="navMenu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="historia.html">Historia</a></li>
+            <li class="has-submenu">
+                <a href="#">Galería <small>▾</small></a>
+                <ul class="submenu">
+                    <li><a href="galeria.html">Fotos recientes</a></li>
+                </ul>
+            </li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="ubicacion.html">Ubicación</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="slider">
+    <div class="slides" id="mainSlides">
+        <div class="slide"><img src="img/gal11.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal10.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal4.jpg" alt="Mérida"></div>
+    </div>
+</section>
+
+<h2 class="section-title">¿Dudas o sugerencias?</h2>
+
+<div class="container">
+    <div class="main-content">
+        <h3>Escríbenos un mensaje</h3>
+        <p>Completa el formulario y nos pondremos en contacto contigo lo antes posible.</p>
+        
+        <form class="contact-form">
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" placeholder="Ingresa tu nombre" required>
+            </div>
+            <div class="form-group">
+                <label>Correo electrónico:</label>
+                <input type="email" placeholder="ejemplo@correo.com" required>
+            </div>
+            <div class="form-group">
+                <label>Mensaje:</label>
+                <textarea rows="5" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Enviar ahora</button>
+        </form>
+    </div>
+
+    <div class="sidebar">
+        <h3>Datos de Contacto</h3>
+        <br>
+        <p>• <strong>Dirección:</strong> Calle 59 número 463 entre 52 y 54</p>
+        <br>
+        <p>• <strong>Teléfono:</strong> 999 924 4000</p>
+        <br>
+        <p>• <strong>Correo:</strong>cultura@merida.gob.mx</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 MÉRIDA, YUCATÁN. TODOS LOS DERECHOS RESERVADOS.</p>
+    <div id="visit-counter" style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+        Has visitado esta página <span id="count" style="font-weight: bold;">0</span> veces.
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("responsive");
+}
+
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById("navMenu").classList.remove('responsive');
+    });
+});
+
+function updateVisitCounter() {
+    let visits = localStorage.getItem('visit_count');
+    visits = (visits === null) ? 1 : parseInt(visits) + 1;
+    localStorage.setItem('visit_count', visits);
+    const countElement = document.getElementById('count');
+    if (countElement) countElement.innerText = visits;
+}
+
+window.onload = updateVisitCounter;
+</script>
+</body>
+</html>

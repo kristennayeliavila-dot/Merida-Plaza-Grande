@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mérida | Servicios</title>
+    <link rel="icon" href="img/arbol.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>Servicios</h1>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <nav id="navMenu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="historia.html">Historia</a></li>
+            <li class="has-submenu">
+                <a href="#">Galería <small>▾</small></a>
+                <ul class="submenu">
+                    <li><a href="galeria.html">Fotos recientes</a></li>
+                </ul>
+            </li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="ubicacion.html">Ubicación</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="slider">
+    <div class="slides" id="mainSlides">
+        <div class="slide"><img src="img/gal11.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal10.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal4.jpg" alt="Mérida"></div>
+    </div>
+</section>
+<div class="container">
+    <div class="main-content">
+        <h2>Servicios</h2>
+        <p>Mérida en Domingo: Un servicio cultural y comercial que se instala todos los domingos con puestos de comida típica (panuchos, salbutes, marquesitas) y artesanías locales.
+
+ <p>Módulos de Información Turística: Hay personal capacitado para dar mapas, folletos y guías sobre qué hacer en la ciudad.</p>
+
+ <p>Bancas y Zonas de Descanso: Incluyendo las icónicas sillas confidentes (sillas tú y yo) para platicar de frente.</p>
+
+<p> Eventos Culturales: Casi todas las noches hay eventos gratis, como la "Vaquería" (baile regional) los lunes o el "Video Mapping" sobre la fachada de la Catedral.</p>
+
+<p>Seguridad y Limpieza: Hay vigilancia constante por parte de la policía turística y personal de mantenimiento que mantiene el área impecable.</p>
+
+</p>
+    </div>
+    <div class="sidebar">
+        <h3>Info de Interés</h3>
+        <br>
+        <p>• <strong> Wi-Fi Gratuito:</strong> El Ayuntamiento de Mérida ofrece conexión a internet gratuita en toda el área de la plaza.</p>
+        <br>
+        <p>• <strong>Turibus y Calesas:</strong> En las esquinas de la plaza puedes contratar recorridos en el "Turibus" (camión de dos pisos) o en las tradicionales calesas (carruajes) para pasear por el centro.</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 MÉRIDA, YUCATÁN. TODOS LOS DERECHOS RESERVADOS.</p>
+    <div id="visit-counter" style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+        Has visitado esta página <span id="count" style="font-weight: bold;">0</span> veces.
+    </div>
+</footer>
+
+<script>
+// Lógica del Slider
+const slidesContainer = document.getElementById("mainSlides");
+let slideIndex = 0;
+function moveSlider() {
+    slideIndex = (slideIndex + 1) % 3;
+    slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+}
+setInterval(moveSlider, 5000);
+
+// Menú responsivo
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("responsive");
+}
+
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById("navMenu").classList.remove('responsive');
+    });
+});
+
+// LÓGICA DEL CONTADOR DE VISITAS
+function updateVisitCounter() {
+    // Usamos una clave única para la página de servicios
+    let visits = localStorage.getItem('visit_count_servicios');
+
+    if (visits === null) {
+        visits = 1;
+    } else {
+        visits = parseInt(visits) + 1;
+    }
+
+    localStorage.setItem('visit_count_servicios', visits);
+
+    const countElement = document.getElementById('count');
+    if (countElement) {
+        countElement.innerText = visits;
+    }
+}
+
+// Ejecutar al cargar la página
+window.onload = function() {
+    updateVisitCounter();
+};
+</script>
+</body>
+</html>

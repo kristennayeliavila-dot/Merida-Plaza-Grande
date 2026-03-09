@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mérida | Galería</title>
+    <link rel="icon" href="img/arbol.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+
+    <style>
+        .lightbox {
+            display: none; 
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 3px solid white;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="lightbox" class="lightbox" style="display: none;">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+</div>
+
+<header>
+    <h1>Galería</h1>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <nav id="navMenu">
+     <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="historia.html">Historia</a></li>
+            <li class="has-submenu">
+                <a href="#">Galería <small>▾</small></a>
+                <ul class="submenu">
+                    <li><a href="galeria.html">Fotos recientes</a></li>
+                </ul>
+            </li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="ubicacion.html">Ubicación</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="slider">
+    <div class="slides" id="mainSlides">
+        <div class="slide"><img src="img/gal11.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal10.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal4.jpg" alt="Mérida"></div>
+    </div>
+</section>
+
+<h2 class="section-title" id="seccion-galeria">Postales de la Ciudad</h2>
+
+<section class="lugares-grid">
+    <div class="card">
+        <img src="img/gal1.jpg" onclick="openLightbox(this.src)" style="cursor: pointer;">
+        <div class="card-info">
+            <h3>Palacio de Gobierno</h3>
+            <p>El Palacio de Gobierno es uno de los edificios que componen el primer cuadro del Centro Histórico de Mérida.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/gal3.jpg" onclick="openLightbox(this.src)" style="cursor: pointer;">
+        <div class="card-info">
+            <h3>Catedral de San Ildefonso</h3>
+            <p>La Catedral de San Ildefonso, la segunda más grande a nivel nacional después de la Catedral Metropolitana de la Ciudad de México y que desde su culminación ha vivido y sufrido decenas de cambios. </p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/gal6.jpg" onclick="openLightbox(this.src)" style="cursor: pointer;">
+        <div class="card-info">
+            <h3>Museo MACAY</h3>
+            <p>El Museo de Arte Contempoáneo Ateneo de Yucatán MACAY-Fernando García Ponce es el único museo dedicado a la promoción y difusión del arte moderno y contemporáneo en toda la península de Yucatán, México.</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="main-content">
+        <h2>Un Recorrido por el Lente</h2>
+        <p>Cada imagen cuenta una parte de la historia cotidiana de la capital yucateca.</p>
+        
+        <div class="galeria-fotos">
+            <img src="img/gal2.jpg" alt="Detalle de Mérida 1" onclick="openLightbox(this.src)">
+            <img src="img/gal4.jpg" alt="Detalle de Mérida 2" onclick="openLightbox(this.src)">
+            <img src="img/gal5.jpg" alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+            <img src="img/gal7.jpg" alt="Detalle de Mérida 4" onclick="openLightbox(this.src)">
+            <img src="img/gal8.jpg" alt="Detalle de Mérida 1" onclick="openLightbox(this.src)">
+            <img src="img/gal9.jpg" alt="Detalle de Mérida 2" onclick="openLightbox(this.src)">
+            <img src="img/gal11.jpg"alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+            <img src="img/gal2.jpg" alt="Detalle de Mérida 4" onclick="openLightbox(this.src)">
+            <img src="img/gal13.jpg" alt="Detalle de Mérida 1" onclick="openLightbox(this.src)">
+            <img src="img/gal16.jpg" alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+            <img src="img/gal17.jpg" alt="Detalle de Mérida 4" onclick="openLightbox(this.src)">
+            <img src="img/gal19.jpg" alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+            <img src="img/gal20.jpg" alt="Detalle de Mérida 4" onclick="openLightbox(this.src)">
+            <img src="img/gal21.jpg" alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+            <img src="img/gal29.jpg" alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+            <img src="img/gal30.jpg" alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+            <img src="img/gal31.jpg" alt="Detalle de Mérida 3" onclick="openLightbox(this.src)">
+        </div>
+    </div>
+</div>
+<div class="video-container">
+    <video controls poster="imagen-de-portada.jpg" class="mi-video">
+        <source src="vid1.mp4" type="video/mp4">
+    </video>
+</div>
+<div class="video-container">
+    <video controls poster="imagen-de-portada.jpg" class="mi-video">
+        <source src="vid2.mp4" type="video/mp4">
+    </video>
+    </div>
+
+    <div class="sidebar">
+        <h3>Etiquetas</h3>
+        <br>
+        <p>• <strong>#MéridaBlanca</strong></p>
+        <br>
+        <p>• <strong>#YucatánTurismo</strong></p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 MÉRIDA, YUCATÁN. TODOS LOS DERECHOS RESERVADOS.</p>
+    <div id="visit-counter" style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+        Has visitado esta página <span id="count" style="font-weight: bold;">0</span> veces.
+    </div>
+</footer>
+
+<script>
+// --- Slider ---
+const slidesContainer = document.getElementById("mainSlides");
+let slideIndex = 0;
+function moveSlider() {
+    slideIndex = (slideIndex + 1) % 3;
+    slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+}
+setInterval(moveSlider, 5000);
+
+function toggleMenu() {
+    document.getElementById("navMenu").classList.toggle("responsive");
+}
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+
+function openLightbox(src) {
+    lightbox.style.display = 'flex'; 
+    lightboxImg.src = src;
+}
+
+function closeLightbox() {
+    lightbox.style.display = 'none';
+}
+
+lightbox.addEventListener('click', (e) => {
+    if (e.target !== lightboxImg) closeLightbox();
+});
+
+function updateVisitCounter() {
+    let visits = localStorage.getItem('visit_count_galeria');
+    visits = (visits === null) ? 1 : parseInt(visits) + 1;
+    localStorage.setItem('visit_count_galeria', visits);
+    
+    const countElement = document.getElementById('count');
+    if (countElement) countElement.innerText = visits;
+}
+
+window.onload = updateVisitCounter;
+</script>
+</body>
+</html>

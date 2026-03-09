@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mérida | Historia</title>
+    <link rel="icon" href="img/arbol.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<header>
+    <h1>Historia</h1>
+    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <nav id="navMenu">
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="historia.html">Historia</a></li>
+            <li class="has-submenu">
+                <a href="#">Galería <small>▾</small></a>
+                <ul class="submenu">
+                    <li><a href="galeria.html">Fotos recientes</a></li>
+                </ul>
+            </li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="ubicacion.html">Ubicación</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="slider">
+    <div class="slides" id="mainSlides">
+        <div class="slide"><img src="img/gal11.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal10.jpg" alt="Mérida"></div>
+        <div class="slide"><img src="img/gal4.jpg" alt="Mérida"></div>
+    </div>
+</section>
+
+<h2 class="section-title">Datos Curiosos</h2>
+
+<section class="lugares-grid">
+    <div class="card">
+        <img src="img/gal13.jpg"alt="Detalle de Mérida 1" onclick="openLightbox(this.src)">
+        <div class="card-info">
+            <h3>Las Sillas Confidentes</h3>
+            <p>Son esas sillas blancas unidas que permiten que dos personas se miren de frente mientras platican.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/gal22.jpg" alt="Detalle de Mérida 1" onclick="openLightbox(this.src)">
+        <div class="card-info">
+            <h3>El "Pueblo Magico"</h3>
+            <p>Mérida ha recibido reconocimientos internacionales por su paz y limpieza, y la Plaza Grande es el mejor ejemplo de esto.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="img/gal24.jpg" alt="Detalle de Mérida 1" onclick="openLightbox(this.src)">
+        <div class="card-info">
+            <h3>Domingo de Fiesta</h3>
+            <p>Todos los domingos se hace el evento "Mérida en Domingo", con puestos de comida típica, artesanías y bailes regionales (vaquería).</p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="main-content">
+        <h2>Historia de la Plaza Grande: El Corazón de Mérida</h2>
+        <p>La Plaza Grande no es solo un parque; es el lugar donde nació la ciudad. Su historia se divide en tres etapas principales:</p>
+
+<p> La Época Prehispánica (T’Hó)
+Antes de la llegada de los españoles, en este mismo lugar se encontraba la antigua ciudad maya de T’Hó. Había cinco pirámides principales. Cuando los conquistadores llegaron, desmantelaron esas pirámides y usaron las mismas piedras para construir la Catedral y los edificios que hoy rodean la plaza.</p>
+
+<p>La Fundación Colonial (1542)
+El 6 de enero de 1542, Francisco de Montejo "El Mozo" trazó la plaza como el centro de la nueva ciudad. Se diseñó al estilo español: una cuadrícula perfecta con los edificios de poder (Iglesia, Gobierno y la casa del fundador) rodeando el espacio central. Durante siglos fue un espacio abierto de tierra donde se hacían mercados y corridas de toros.</p>
+
+<p> La Transformación Moderna
+A finales del siglo XIX y principios del XX, la plaza se transformó en un jardín francés con bancas, árboles de laurel y un quiosco. Recientemente, en 2024, la plaza tuvo una gran remodelación que modernizó los pisos, mejoró la iluminación y plantó más árboles nativos, convirtiéndola en un espacio más accesible y fresco.
+</p>
+    </div>
+    <div class="sidebar">
+        <h3>Datos Históricos</h3>
+        <br>
+        <p>• <strong>Fundador:</strong> Francisco de Montejo.</p>
+        <br>
+        <p>• <strong>Catedral:</strong> Primera levantada en la América Continental.</p>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 MÉRIDA, YUCATÁN. TODOS LOS DERECHOS RESERVADOS.</p>
+    <div id="visit-counter" style="margin-top: 10px; font-size: 0.85rem; opacity: 0.8;">
+        Has visitado esta página <span id="count" style="font-weight: bold;">0</span> veces.
+    </div>
+</footer>
+
+<script>
+const slidesContainer = document.getElementById("mainSlides");
+let slideIndex = 0;
+const totalSlidesCount = 3;
+
+function moveSlider() {
+    slideIndex = (slideIndex + 1) % totalSlidesCount;
+    slidesContainer.style.transform = `translateX(-${slideIndex * 100}%)`;
+}
+
+setInterval(moveSlider, 5000);
+
+function toggleMenu() {
+    const nav = document.getElementById("navMenu");
+    nav.classList.toggle("responsive");
+}
+
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', () => {
+        const nav = document.getElementById("navMenu");
+        if(nav.classList.contains('responsive')) {
+            nav.classList.remove('responsive');
+        }
+    });
+});
+
+
+function updateVisitCounter() {
+    let visits = localStorage.getItem('visit_count_historia');
+
+    if (visits === null) {
+        visits = 1;
+    } else {
+        visits = parseInt(visits) + 1;
+    }
+
+    localStorage.setItem('visit_count_historia', visits);
+
+    const countElement = document.getElementById('count');
+    if (countElement) {
+        countElement.innerText = visits;
+    }
+}
+
+window.onload = function() {
+    updateVisitCounter();
+};
+</script>
+</body>
+</html>
